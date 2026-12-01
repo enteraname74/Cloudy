@@ -24,6 +24,9 @@ data class SoulSearchingSettings(
         val isRewindEnabled: Boolean,
         val isMinimisedSongProgressionShown: Boolean,
         val isRemoteLyricsFetchEnabled: Boolean,
+        // Defaults keep payloads from older Soul Searching clients (without these fields) valid.
+        val launchInitialPosition: PlayerViewLaunchInitialPosition = PlayerViewLaunchInitialPosition.EXPANDED,
+        val greyOutPastSongs: Boolean = false,
     )
 
     @Serializable

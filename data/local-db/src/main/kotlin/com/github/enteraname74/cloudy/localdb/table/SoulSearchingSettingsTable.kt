@@ -1,6 +1,7 @@
 package com.github.enteraname74.cloudy.localdb.table
 
 import com.github.enteraname74.cloudy.domain.model.soulsearching.ColorThemeType
+import com.github.enteraname74.cloudy.domain.model.soulsearching.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.cloudy.domain.model.soulsearching.SortDirection
 import com.github.enteraname74.cloudy.domain.model.soulsearching.SortSetup
 import com.github.enteraname74.cloudy.domain.model.soulsearching.SortType
@@ -37,6 +38,10 @@ internal object SoulSearchingSettingsTable : IdTable<Uuid>() {
     val isRewindEnabled = bool("isRewindEnabled")
     val isMinimisedSongProgressionShown = bool("isMinimisedSongProgressionShown")
     val isRemoteLyricsFetchEnabled = bool("isRemoteLyricsFetchEnabled")
+    // Defaults are required so the automatic migration can add these columns to existing rows.
+    val launchInitialPosition = integer("launchInitialPosition")
+        .default(PlayerViewLaunchInitialPosition.EXPANDED.value)
+    val greyOutPastSongs = bool("greyOutPastSongs").default(false)
 
     val colorThemeType = integer("colorThemeType")
     val dynamicPlayerTheme = bool("dynamicPlayerTheme")
@@ -85,6 +90,8 @@ internal object SoulSearchingSettingsTable : IdTable<Uuid>() {
             it[isRewindEnabled] = settings.playerSettings.isRewindEnabled
             it[isMinimisedSongProgressionShown] = settings.playerSettings.isMinimisedSongProgressionShown
             it[isRemoteLyricsFetchEnabled] = settings.playerSettings.isRemoteLyricsFetchEnabled
+            it[launchInitialPosition] = settings.playerSettings.launchInitialPosition.value
+            it[greyOutPastSongs] = settings.playerSettings.greyOutPastSongs
 
             it[colorThemeType] = settings.colorTheme.type.raw
             it[dynamicPlayerTheme] = settings.colorTheme.dynamicPlayerTheme
@@ -131,6 +138,8 @@ internal class SoulSearchingSettingsEntity(id: EntityID<Uuid>) : Entity<Uuid>(id
     var isRewindEnabled by SoulSearchingSettingsTable.isRewindEnabled
     var isMinimisedSongProgressionShown by SoulSearchingSettingsTable.isMinimisedSongProgressionShown
     var isRemoteLyricsFetchEnabled by SoulSearchingSettingsTable.isRemoteLyricsFetchEnabled
+    var launchInitialPosition by SoulSearchingSettingsTable.launchInitialPosition
+    var greyOutPastSongs by SoulSearchingSettingsTable.greyOutPastSongs
 
     var colorThemeType by SoulSearchingSettingsTable.colorThemeType
     var dynamicPlayerTheme by SoulSearchingSettingsTable.dynamicPlayerTheme
@@ -182,6 +191,8 @@ internal class SoulSearchingSettingsEntity(id: EntityID<Uuid>) : Entity<Uuid>(id
                 isRewindEnabled = isRewindEnabled,
                 isMinimisedSongProgressionShown = isMinimisedSongProgressionShown,
                 isRemoteLyricsFetchEnabled = isRemoteLyricsFetchEnabled,
+                launchInitialPosition = PlayerViewLaunchInitialPosition.fromOrDefault(launchInitialPosition),
+                greyOutPastSongs = greyOutPastSongs,
             ),
             colorTheme = SoulSearchingSettings.ColorTheme(
                 type = ColorThemeType.fromRawOrDefault(colorThemeType),

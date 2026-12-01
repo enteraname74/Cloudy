@@ -4,4 +4,6 @@ import kotlinx.serialization.json.Json
 
 val CloudyJson = Json {
     encodeDefaults = true
+    // Lets newer clients send fields this server version doesn't know yet.
+    ignoreUnknownKeys = true
 }
