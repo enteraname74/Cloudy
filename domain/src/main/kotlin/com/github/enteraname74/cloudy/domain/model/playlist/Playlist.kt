@@ -5,6 +5,7 @@ import com.github.enteraname74.cloudy.domain.model.cover.Cover
 import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.uuid.Uuid
 
 @Serializable
@@ -14,7 +15,8 @@ data class Playlist(
     val name: String,
     val cover: Cover?,
     val isFavorite: Boolean = false,
-    val addedDateMillis: Long = DateUtils.now(),
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     override val lastUpdateAtMillis: Long = DateUtils.now(),
@@ -27,6 +29,8 @@ data class Playlist(
         isFavorite = playlistUpload.isFavorite,
         isInQuickAccess = playlistUpload.isInQuickAccess,
         nbPlayed = max(nbPlayed, playlistUpload.nbPlayed),
+        addedDateMillis = min(addedDateMillis, playlistUpload.addedDateMillis),
+        userUpdatedAtMillis = max(userUpdatedAtMillis, playlistUpload.userUpdatedAtMillis),
     )
 
     companion object {

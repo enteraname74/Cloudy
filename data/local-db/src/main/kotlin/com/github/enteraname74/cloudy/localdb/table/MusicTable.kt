@@ -22,6 +22,7 @@ internal object MusicTable : IdTable<String>() {
     val path = text("path")
     val duration = long("duration")
     val addedDate = long("addedDate")
+    val userUpdatedAt = long("userUpdatedAt").default(0L)
     val lastUpdateAt = long("lastUpdateAt")
     val nbPlayed = integer("nbPlayed")
     val isInQuickAccess = bool("isInQuickAccess")
@@ -37,6 +38,7 @@ internal object MusicTable : IdTable<String>() {
             this[albumId] = music.album.id
             this[duration] = music.duration
             this[addedDate] = music.addedDateMillis
+            this[userUpdatedAt] = music.userUpdatedAtMillis
             this[nbPlayed] = music.nbPlayed
             this[isInQuickAccess] = music.isInQuickAccess
             this[path] = music.path
@@ -57,6 +59,7 @@ internal class MusicEntity(id: EntityID<String>) : Entity<String>(id) {
     var path by MusicTable.path
     var duration by MusicTable.duration
     var addedDate by MusicTable.addedDate
+    var userUpdatedAt by MusicTable.userUpdatedAt
     var lastUpdateAt by MusicTable.lastUpdateAt
     var nbPlayed by MusicTable.nbPlayed
     var isInQuickAccess by MusicTable.isInQuickAccess
@@ -83,5 +86,6 @@ internal class MusicEntity(id: EntityID<String>) : Entity<String>(id) {
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             scope = buildScope(userId.value),
+            userUpdatedAtMillis = userUpdatedAt,
         )
 }

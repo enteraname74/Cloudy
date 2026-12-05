@@ -38,6 +38,7 @@ internal object SoulSearchingSettingsTable : IdTable<Uuid>() {
     val isRewindEnabled = bool("isRewindEnabled")
     val isMinimisedSongProgressionShown = bool("isMinimisedSongProgressionShown")
     val isRemoteLyricsFetchEnabled = bool("isRemoteLyricsFetchEnabled")
+
     // Defaults are required so the automatic migration can add these columns to existing rows.
     val launchInitialPosition = integer("launchInitialPosition")
         .default(PlayerViewLaunchInitialPosition.EXPANDED.value)

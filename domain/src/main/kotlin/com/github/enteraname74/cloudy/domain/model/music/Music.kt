@@ -5,8 +5,9 @@ import com.github.enteraname74.cloudy.domain.model.album.Album
 import com.github.enteraname74.cloudy.domain.model.artist.Artist
 import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
-import java.util.*
+import java.util.UUID
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.uuid.Uuid
 
 @Serializable
@@ -26,6 +27,7 @@ data class Music(
     val duration: Long,
     val addedDateMillis: Long,
     override val lastUpdateAtMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     val scope: Scope,
@@ -49,6 +51,8 @@ data class Music(
             duration = musicUploadSpec.duration,
             nbPlayed = max(musicUploadSpec.nbPlayed, nbPlayed),
             isInQuickAccess = musicUploadSpec.isInQuickAccess,
+            addedDateMillis = min(addedDateMillis, musicUploadSpec.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, musicUploadSpec.userUpdatedAtMillis),
         )
 
     fun merge(
@@ -63,6 +67,8 @@ data class Music(
             albumPosition = musicUpdateSpec.albumPosition,
             nbPlayed = max(musicUpdateSpec.nbPlayed, nbPlayed),
             isInQuickAccess = musicUpdateSpec.isInQuickAccess,
+            addedDateMillis = min(addedDateMillis, musicUpdateSpec.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, musicUpdateSpec.userUpdatedAtMillis),
         )
 
     companion object {

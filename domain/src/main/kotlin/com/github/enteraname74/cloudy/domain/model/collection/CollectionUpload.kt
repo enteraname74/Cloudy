@@ -1,6 +1,7 @@
 package com.github.enteraname74.cloudy.domain.model.collection
 
 import com.github.enteraname74.cloudy.domain.model.cover.Cover
+import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.uuid.Uuid
 
@@ -13,6 +14,8 @@ data class CollectionUpload(
     val artistIds: List<Uuid>,
     val albumIds: List<Uuid>,
     val coverMode: Cover.Mode? = null,
+    val addedDateMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long = addedDateMillis,
 ) {
     fun isValid(): Boolean = name.isNotBlank() && nbPlayed >= 0
 
@@ -22,5 +25,7 @@ data class CollectionUpload(
         cover = null,
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
+        addedDateMillis = addedDateMillis,
+        userUpdatedAtMillis = userUpdatedAtMillis,
     )
 }
