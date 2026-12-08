@@ -74,4 +74,5 @@ object FrRoutingMessages : RoutingMessages {
     override val MISING_DEVICE_ID: String = "L'identifiant d'appareil est absent"
 
     override val INTERNAL_SERVER_ERROR: String = "Une erreur interne est survenue."
+    override val UDPATE_APP_FOR_COMPATIBILITY: String = "Veuillez mettre à jour Soul Searching pour pouvoir utiliser cette instance de Cloudy"
 }

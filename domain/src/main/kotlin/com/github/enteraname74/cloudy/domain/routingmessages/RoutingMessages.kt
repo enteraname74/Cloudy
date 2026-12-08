@@ -70,6 +70,7 @@ interface RoutingMessages {
     val MISING_DEVICE_ID: String
 
     val INTERNAL_SERVER_ERROR: String
+    val UDPATE_APP_FOR_COMPATIBILITY: String
 
     companion object {
         fun fromLocale(locale: AppLocale): RoutingMessages =

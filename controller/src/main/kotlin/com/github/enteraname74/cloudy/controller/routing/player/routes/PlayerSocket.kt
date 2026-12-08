@@ -1,6 +1,6 @@
 package com.github.enteraname74.cloudy.controller.routing.player.routes
 
-import com.github.enteraname74.cloudy.controller.ext.getRoutingMessages
+import com.github.enteraname74.cloudy.config.ext.getRoutingMessages
 import com.github.enteraname74.cloudy.domain.model.player.PlayedList
 import com.github.enteraname74.cloudy.domain.model.player.PlayerSocketUser
 import com.github.enteraname74.cloudy.domain.service.PlayerService

@@ -4,6 +4,7 @@ import com.github.enteraname74.cloudy.controller.routing.album.albumRouting
 import com.github.enteraname74.cloudy.controller.routing.artist.artistRouting
 import com.github.enteraname74.cloudy.controller.routing.auth.authRouting
 import com.github.enteraname74.cloudy.controller.routing.collection.collectionRouting
+import com.github.enteraname74.cloudy.controller.routing.compatibility.checkCompatibility
 import com.github.enteraname74.cloudy.controller.routing.music.musicRouting
 import com.github.enteraname74.cloudy.controller.routing.player.playerRouting
 import com.github.enteraname74.cloudy.controller.routing.playlist.playlistRouting
@@ -30,6 +31,7 @@ fun Application.configureRouting() {
     val useSwagger = System.getenv("SWAGGER").orEmpty().toBooleanStrictOrNull() ?: false
 
     routing {
+        checkCompatibility()
         if (useSwagger) {
             configureSwagger()
         }
