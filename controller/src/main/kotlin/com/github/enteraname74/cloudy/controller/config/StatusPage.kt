@@ -1,6 +1,6 @@
 package com.github.enteraname74.cloudy.controller.config
 
-import com.github.enteraname74.cloudy.controller.ext.getRoutingMessages
+import com.github.enteraname74.cloudy.config.ext.getRoutingMessages
 import com.github.enteraname74.cloudy.domain.routingmessages.RoutingMessages
 import com.github.enteraname74.cloudy.logging.CloudyLogger
 import io.ktor.http.HttpStatusCode

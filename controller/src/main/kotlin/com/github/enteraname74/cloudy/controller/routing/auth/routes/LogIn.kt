@@ -1,7 +1,7 @@
 package com.github.enteraname74.cloudy.controller.routing.auth.routes
 
-import com.github.enteraname74.cloudy.controller.ext.badRequest
-import com.github.enteraname74.cloudy.controller.ext.getRoutingMessages
+import com.github.enteraname74.cloudy.config.ext.badRequest
+import com.github.enteraname74.cloudy.config.ext.getRoutingMessages
 import com.github.enteraname74.cloudy.controller.routing.auth.model.UserAuth
 import com.github.enteraname74.cloudy.controller.routing.auth.model.UserLogin
 import com.github.enteraname74.cloudy.controller.routing.auth.model.buildUserTokens

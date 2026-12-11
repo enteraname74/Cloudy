@@ -1,4 +1,4 @@
-package com.github.enteraname74.cloudy.controller.ext
+package com.github.enteraname74.cloudy.config.ext
 
 import com.github.enteraname74.cloudy.config.ApplicationContext
 import com.github.enteraname74.cloudy.domain.routingmessages.AppLocale
