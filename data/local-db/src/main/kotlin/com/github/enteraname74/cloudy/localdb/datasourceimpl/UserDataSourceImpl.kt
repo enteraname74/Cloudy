@@ -139,7 +139,7 @@ class UserDataSourceImpl : UserDataSource {
             return
         }
 
-        directory.listFiles()?.all { child -> child.deleteRecursively() }
+        directory.listFiles()?.forEach { child -> child.deleteRecursively() }
     }
 
     override suspend fun getUserDirectory(userId: Uuid): File =

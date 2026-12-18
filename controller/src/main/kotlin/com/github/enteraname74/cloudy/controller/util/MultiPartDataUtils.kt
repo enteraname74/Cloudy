@@ -94,7 +94,7 @@ object MultiPartDataUtils {
                 }
                 else -> isInvalid = true
             }
-            part.dispose()
+            part.release()
         }
 
         return if (!isInvalid && metadata != null) {
@@ -130,7 +130,7 @@ object MultiPartDataUtils {
 
                 else -> {}
             }
-            part.dispose()
+            part.release()
         }
 
         return if (musicFile != null && musicUploadSpec != null) {
@@ -163,7 +163,7 @@ object MultiPartDataUtils {
 
                 else -> {}
             }
-            part.dispose()
+            part.release()
         }
 
         return if (musicUpdateSpec != null) {

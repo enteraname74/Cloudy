@@ -83,7 +83,7 @@ internal data class AcoustidRecording(
             preference()
         }
 
-    private companion object {
+    companion object {
         const val TITLE_WEIGHT = .45f
         const val ARTISTS_WEIGHT = .35f
         const val ALBUM_WEIGHT = .2f
