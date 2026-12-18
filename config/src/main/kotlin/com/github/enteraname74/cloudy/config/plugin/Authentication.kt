@@ -6,6 +6,7 @@ import com.github.enteraname74.cloudy.config.auth.TOKEN_ROLE_CLAIM_KEY
 import com.github.enteraname74.cloudy.config.auth.TOKEN_TYPE_CLAIM_KEY
 import com.github.enteraname74.cloudy.config.auth.TOKEN_USER_ID_CLAIM_KEY
 import com.github.enteraname74.cloudy.config.auth.TokenType
+import com.github.enteraname74.cloudy.config.util.ClientVersionCheck
 import com.github.enteraname74.cloudy.config.util.Messages
 import com.github.enteraname74.cloudy.domain.ext.toUuid
 import io.ktor.http.HttpStatusCode
@@ -71,6 +72,8 @@ fun Route.authenticatedRoutes(
     block: Route.() -> Unit
 ) {
     authenticate(ACCESS_AUTH_NAME) {
+        // Auth routes (sign in, log in, refresh) stay outside, so an outdated app can still reach them.
+        install(ClientVersionCheck)
         block()
     }
 }

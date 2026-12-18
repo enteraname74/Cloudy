@@ -4,6 +4,7 @@ import com.github.enteraname74.cloudy.domain.model.UpdatableElement
 import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.uuid.Uuid
 
 @Serializable
@@ -12,7 +13,8 @@ data class Artist(
     val userId: Uuid,
     val name: String,
     val coverPath: String? = null,
-    val addedDateMillis: Long = DateUtils.now(),
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     override val lastUpdateAtMillis: Long = DateUtils.now(),
@@ -28,6 +30,8 @@ data class Artist(
             name = artistUpload.name,
             nbPlayed = max(artistUpload.nbPlayed, nbPlayed),
             isInQuickAccess = artistUpload.isInQuickAccess,
+            addedDateMillis = min(addedDateMillis, artistUpload.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, artistUpload.userUpdatedAtMillis),
         )
 
     fun merge(
@@ -37,5 +41,7 @@ data class Artist(
             name = artistUpdate.name,
             nbPlayed = max(artistUpdate.nbPlayed, nbPlayed),
             isInQuickAccess = artistUpdate.isInQuickAccess,
+            addedDateMillis = min(addedDateMillis, artistUpdate.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, artistUpdate.userUpdatedAtMillis),
         )
 }

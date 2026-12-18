@@ -2,10 +2,10 @@ package com.github.enteraname74.cloudy.controller.routing.auth.routes
 
 import com.github.enteraname74.cloudy.config.auth.getUserIdFromToken
 import com.github.enteraname74.cloudy.config.auth.isTokenARefreshOne
-import com.github.enteraname74.cloudy.controller.ext.cannotFindUser
-import com.github.enteraname74.cloudy.controller.ext.getRoutingMessages
-import com.github.enteraname74.cloudy.controller.ext.missingTokenInformation
-import com.github.enteraname74.cloudy.controller.ext.response
+import com.github.enteraname74.cloudy.config.ext.cannotFindUser
+import com.github.enteraname74.cloudy.config.ext.getRoutingMessages
+import com.github.enteraname74.cloudy.config.ext.missingTokenInformation
+import com.github.enteraname74.cloudy.config.ext.response
 import com.github.enteraname74.cloudy.controller.routing.auth.model.buildUserTokens
 import com.github.enteraname74.cloudy.controller.routing.auth.resource.AuthResource
 import com.github.enteraname74.cloudy.domain.model.user.User

@@ -2,15 +2,14 @@
 [versions]
 jaudiotagger = "3.0.1"
 jbcrypt = "0.4"
-ktor = "3.4.1"
-ktor-simple-cache = "0.59.4"
-koin = "4.1.1"
-kotlin = "2.3.10"
-logback = "1.5.32"
-exposed = "1.1.1"
-postgresql = "42.7.10"
-sqlite-jdbc = "3.53.2.1"
-coroutines = "1.10.2"
+ktor = "3.6.3"
+ktor-simple-cache = "0.72.1"
+koin = "4.2.2"
+kotlin = "2.5.0"
+logback = "1.6.8"
+exposed = "1.6.2"
+postgresql = "42.7.15"
+sqlite-jdbc = "3.55.0.0"
 
 [libraries]
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
@@ -37,8 +36,6 @@ jbcrypt = { module = "org.mindrot:jbcrypt", version.ref = "jbcrypt" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 
-kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
-
 ktor-simple-cache = { module = "com.ucasoft.ktor:ktor-simple-cache-jvm", version.ref = "ktor-simple-cache" }
 ktor-server-cors = { module = "io.ktor:ktor-server-cors-jvm", version.ref = "ktor" }
 ktor-server-auth = { module = "io.ktor:ktor-server-auth-jvm", version.ref = "ktor" }
@@ -52,7 +49,6 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "lo
 
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 
-ktor-server-test-host = { module = "io.ktor:ktor-server-test-host-jvm", version.ref = "ktor" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 
 sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }

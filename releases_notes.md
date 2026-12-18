@@ -1,4 +1,13 @@
 # Releases notes
+## 0.4.0
+This release is compatible with Soul Searching releases starting from **v0.18.0**.
+Update Cloudy before updating Soul Searching.
+
+### Features
+- Keep the added date of songs, albums, artists, playlists and collections from Soul Searching, instead of the upload date
+- Add a modified date to songs, albums, artists, playlists and collections, used by the new "Modified date" sort from Soul Searching
+- Support the new sorts of Soul Searching (modified date, album name, artist name, total of songs)
+
 ## 0.3.0
 This release is compatible with Soul Searching releases starting from **v0.17.0**.
 

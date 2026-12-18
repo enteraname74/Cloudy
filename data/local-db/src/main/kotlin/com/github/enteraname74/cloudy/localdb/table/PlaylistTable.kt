@@ -20,6 +20,7 @@ internal object PlaylistTable : UuidTable() {
     val coverUrl2 = text("coverUrl2").nullable()
     val coverUrl3 = text("coverUrl3").nullable()
     val addedDate = long("addedDate")
+    val userUpdatedAt = long("userUpdatedAt").default(0L)
     val isInQuickAccess = bool("isInQuickAccess")
     val lastUpdateAt = long("lastUpdateAt")
 
@@ -38,6 +39,7 @@ internal object PlaylistTable : UuidTable() {
             this[addedDate] = it.addedDateMillis
             this[isInQuickAccess] = it.isInQuickAccess
             this[lastUpdateAt] = it.lastUpdateAtMillis
+            this[userUpdatedAt] = it.userUpdatedAtMillis
         }
     }
 }
@@ -54,6 +56,7 @@ internal class PlaylistEntity(id: EntityID<Uuid>) : UuidEntity(id) {
     var coverUrl2 by PlaylistTable.coverUrl2
     var coverUrl3 by PlaylistTable.coverUrl3
     var addedDate by PlaylistTable.addedDate
+    var userUpdatedAt by PlaylistTable.userUpdatedAt
     var isInQuickAccess by PlaylistTable.isInQuickAccess
     var lastUpdateAt by PlaylistTable.lastUpdateAt
 
@@ -68,5 +71,6 @@ internal class PlaylistEntity(id: EntityID<Uuid>) : UuidEntity(id) {
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             lastUpdateAtMillis = lastUpdateAt,
+            userUpdatedAtMillis = userUpdatedAt,
         )
 }

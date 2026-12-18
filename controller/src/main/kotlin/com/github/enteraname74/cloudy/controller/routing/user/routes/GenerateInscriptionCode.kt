@@ -1,11 +1,11 @@
 package com.github.enteraname74.cloudy.controller.routing.user.routes
 
 import com.github.enteraname74.cloudy.config.auth.getUserIdFromToken
-import com.github.enteraname74.cloudy.controller.ext.badRequest
-import com.github.enteraname74.cloudy.controller.ext.forbidden
-import com.github.enteraname74.cloudy.controller.ext.getRoutingMessages
-import com.github.enteraname74.cloudy.controller.ext.missingTokenInformation
-import com.github.enteraname74.cloudy.controller.ext.respond
+import com.github.enteraname74.cloudy.config.ext.badRequest
+import com.github.enteraname74.cloudy.config.ext.forbidden
+import com.github.enteraname74.cloudy.config.ext.getRoutingMessages
+import com.github.enteraname74.cloudy.config.ext.missingTokenInformation
+import com.github.enteraname74.cloudy.config.ext.respond
 import com.github.enteraname74.cloudy.controller.routing.user.model.GeneratedCode
 import com.github.enteraname74.cloudy.controller.routing.user.resource.UserResource
 import com.github.enteraname74.cloudy.domain.model.user.User

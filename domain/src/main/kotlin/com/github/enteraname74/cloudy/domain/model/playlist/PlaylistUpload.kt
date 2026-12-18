@@ -2,6 +2,7 @@ package com.github.enteraname74.cloudy.domain.model.playlist
 
 import com.github.enteraname74.cloudy.domain.model.cover.Cover
 import com.github.enteraname74.cloudy.domain.model.music.MusicId
+import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.uuid.Uuid
 
@@ -13,6 +14,8 @@ data class PlaylistUpload(
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
     val musicIds: List<MusicId>,
+    val addedDateMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long = addedDateMillis,
     val coverMode: Cover.Mode? = null,
 ) {
 
@@ -28,5 +31,7 @@ data class PlaylistUpload(
             cover = null,
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
+            addedDateMillis = addedDateMillis,
+            userUpdatedAtMillis = userUpdatedAtMillis,
         )
 }

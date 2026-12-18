@@ -1,5 +1,6 @@
 package com.github.enteraname74.cloudy.domain.model.artist
 
+import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.uuid.Uuid
 
@@ -8,7 +9,9 @@ data class ArtistUpdate(
     val id: Uuid? = null,
     val name: String,
     val nbPlayed: Int,
-    val isInQuickAccess: Boolean
+    val isInQuickAccess: Boolean,
+    val addedDateMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long = addedDateMillis,
 ) {
     fun isValid(): Boolean =
         name.isNotBlank() && nbPlayed >= 0
@@ -21,5 +24,7 @@ data class ArtistUpdate(
             name = name,
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
+            addedDateMillis = addedDateMillis,
+            userUpdatedAtMillis = userUpdatedAtMillis,
         )
 }

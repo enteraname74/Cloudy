@@ -1,9 +1,9 @@
 package com.github.enteraname74.cloudy.controller.routing.playlist.routes
 
 import com.github.enteraname74.cloudy.config.auth.getUserIdFromToken
-import com.github.enteraname74.cloudy.controller.ext.cannotFindUser
-import com.github.enteraname74.cloudy.controller.ext.missingTokenInformation
-import com.github.enteraname74.cloudy.controller.ext.respond
+import com.github.enteraname74.cloudy.config.ext.cannotFindUser
+import com.github.enteraname74.cloudy.config.ext.missingTokenInformation
+import com.github.enteraname74.cloudy.config.ext.respond
 import com.github.enteraname74.cloudy.controller.routing.playlist.resource.PlaylistResource
 import com.github.enteraname74.cloudy.controller.util.MultiPartDataUtils
 import com.github.enteraname74.cloudy.domain.model.playlist.PlaylistUpload

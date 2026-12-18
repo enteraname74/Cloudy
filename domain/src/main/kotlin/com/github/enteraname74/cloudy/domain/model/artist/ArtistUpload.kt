@@ -9,6 +9,8 @@ data class ArtistUpload(
     val name: String,
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
+    val addedDateMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long = addedDateMillis,
 ) {
     fun toNewArtist(
         userId: Uuid
@@ -18,9 +20,9 @@ data class ArtistUpload(
             userId = userId,
             name = name,
             coverPath = null,
-            addedDateMillis = DateUtils.now(),
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
-            lastUpdateAtMillis = DateUtils.now(),
+            addedDateMillis = addedDateMillis,
+            userUpdatedAtMillis = userUpdatedAtMillis,
         )
 }

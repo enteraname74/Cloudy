@@ -15,6 +15,7 @@ internal object ArtistTable : UuidTable() {
     val name = text("name")
     val coverPath = text("coverPath").nullable()
     val addedDate = long("addedDate")
+    val userUpdatedAt = long("userUpdatedAt").default(0L)
     val nbPlayed = integer("nbPlayed")
     val isInQuickAccess = bool("isInQuickAccess")
     val lastUpdateAt = long("lastUpdatedAt")
@@ -26,6 +27,7 @@ internal object ArtistTable : UuidTable() {
             this[name] = artist.name
             this[coverPath] = artist.coverPath
             this[addedDate] = artist.addedDateMillis
+            this[userUpdatedAt] = artist.userUpdatedAtMillis
             this[nbPlayed] = artist.nbPlayed
             this[isInQuickAccess] = artist.isInQuickAccess
             this[lastUpdateAt] = DateUtils.now()
@@ -40,6 +42,7 @@ internal class ArtistEntity(id: EntityID<Uuid>) : UuidEntity(id) {
     var name by ArtistTable.name
     var coverPath by ArtistTable.coverPath
     var addedDate by ArtistTable.addedDate
+    var userUpdatedAt by ArtistTable.userUpdatedAt
     var nbPlayed by ArtistTable.nbPlayed
     var isInQuickAccess by ArtistTable.isInQuickAccess
     var lastUpdateAt by ArtistTable.lastUpdateAt
@@ -54,5 +57,6 @@ internal class ArtistEntity(id: EntityID<Uuid>) : UuidEntity(id) {
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             lastUpdateAtMillis = lastUpdateAt,
+            userUpdatedAtMillis = userUpdatedAt,
         )
 }

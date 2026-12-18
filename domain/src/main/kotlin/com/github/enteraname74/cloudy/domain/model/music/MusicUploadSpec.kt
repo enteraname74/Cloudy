@@ -17,6 +17,8 @@ data class MusicUploadSpec(
     val duration: Long,
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
+    val addedDateMillis: Long = DateUtils.now(),
+    val userUpdatedAtMillis: Long = addedDateMillis,
 ) {
     fun toNewMusic(
         userId: Uuid,
@@ -32,9 +34,10 @@ data class MusicUploadSpec(
             artists = artists,
             albumPosition = albumPosition,
             duration = duration,
-            addedDateMillis = DateUtils.now(),
+            addedDateMillis = addedDateMillis,
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             scope = Music.Scope.User,
+            userUpdatedAtMillis = userUpdatedAtMillis,
         )
 }

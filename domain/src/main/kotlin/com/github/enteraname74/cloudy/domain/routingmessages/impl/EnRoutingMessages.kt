@@ -74,4 +74,5 @@ object EnRoutingMessages : RoutingMessages {
     override val MISING_DEVICE_ID: String = "Missing device id"
 
     override val INTERNAL_SERVER_ERROR: String = "There is an internal server error."
+    override val UDPATE_APP_FOR_COMPATIBILITY: String = "Update Soul Searching to use this Cloudy instance"
 }

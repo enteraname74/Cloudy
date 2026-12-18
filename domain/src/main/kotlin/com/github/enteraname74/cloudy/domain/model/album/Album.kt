@@ -5,6 +5,7 @@ import com.github.enteraname74.cloudy.domain.model.artist.Artist
 import com.github.enteraname74.cloudy.domain.util.DateUtils
 import kotlinx.serialization.Serializable
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.uuid.Uuid
 
 @Serializable
@@ -16,7 +17,8 @@ data class Album(
     val artist: Artist,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
-    val addedDateMillis: Long = DateUtils.now(),
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
     override val lastUpdateAtMillis: Long = DateUtils.now(),
 ) : UpdatableElement {
 
@@ -29,6 +31,8 @@ data class Album(
             isInQuickAccess = albumUpload.isInQuickAccess,
             nbPlayed = max(albumUpload.nbPlayed, nbPlayed),
             artist = artist,
+            addedDateMillis = min(addedDateMillis, albumUpload.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, albumUpload.userUpdatedAtMillis),
         )
 
     fun merge(
@@ -40,6 +44,8 @@ data class Album(
             isInQuickAccess = albumUpdate.isInQuickAccess,
             nbPlayed = max(albumUpdate.nbPlayed, nbPlayed),
             artist = artist,
+            addedDateMillis = min(addedDateMillis, albumUpdate.addedDateMillis),
+            userUpdatedAtMillis = max(userUpdatedAtMillis, albumUpdate.userUpdatedAtMillis),
         )
 
     companion object {

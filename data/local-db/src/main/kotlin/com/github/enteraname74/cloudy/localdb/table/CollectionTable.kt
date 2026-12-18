@@ -18,6 +18,7 @@ internal object CollectionTable : UuidTable() {
     val coverUrl2 = text("coverUrl2").nullable()
     val coverUrl3 = text("coverUrl3").nullable()
     val addedDate = long("addedDate")
+    val userUpdatedAt = long("userUpdatedAt").default(0L)
     val nbPlayed = integer("nbPlayed")
     val isInQuickAccess = bool("isInQuickAccess")
     val lastUpdateAt = long("lastUpdateAt")
@@ -33,6 +34,7 @@ internal object CollectionTable : UuidTable() {
             this[coverUrl2] = coverPaths.getOrNull(2)
             this[coverUrl3] = coverPaths.getOrNull(3)
             this[addedDate] = collection.addedDateMillis
+            this[userUpdatedAt] = collection.userUpdatedAtMillis
             this[nbPlayed] = collection.nbPlayed
             this[isInQuickAccess] = collection.isInQuickAccess
             this[lastUpdateAt] = collection.lastUpdateAtMillis
@@ -50,6 +52,7 @@ internal class CollectionEntity(id: EntityID<Uuid>) : UuidEntity(id) {
     var coverUrl2 by CollectionTable.coverUrl2
     var coverUrl3 by CollectionTable.coverUrl3
     var addedDate by CollectionTable.addedDate
+    var userUpdatedAt by CollectionTable.userUpdatedAt
     var nbPlayed by CollectionTable.nbPlayed
     var isInQuickAccess by CollectionTable.isInQuickAccess
     var lastUpdateAt by CollectionTable.lastUpdateAt
@@ -63,5 +66,6 @@ internal class CollectionEntity(id: EntityID<Uuid>) : UuidEntity(id) {
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
         lastUpdateAtMillis = lastUpdateAt,
+        userUpdatedAtMillis = userUpdatedAt,
     )
 }
