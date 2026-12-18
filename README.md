@@ -80,10 +80,13 @@ You can launch the app locally using a premade bash script. Be sure to make the 
 ```shell
 chmod +x cloudy.sh
 ```
-Then, launch the project using the script. You will need to pass a path to your env file:
+Then, launch the project using the script. Without an argument, it uses the `.env` file of the current directory (or, if there is none, the one next to the script):
 ```shell
-# Here, the .env file is located at the same place as the script.
-./cloudy.sh .env
+./cloudy.sh
+```
+You can also pass the path to another env file:
+```shell
+./cloudy.sh path/to/other.env
 ```
 
 ### Launch locally with docker
